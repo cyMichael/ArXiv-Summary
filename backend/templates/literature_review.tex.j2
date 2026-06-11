@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{parskip}
+
+\title{\VAR{title|latex}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\VAR{abstract|latex}
+\end{abstract}
+
+\BLOCK{if introduction}
+\section{Introduction}
+\VAR{introduction|latex}
+
+\BLOCK{endif}
+\section{Review of the Literature}
+\BLOCK{for para in paragraphs}
+\VAR{para.body|latex}\BLOCK{if para.cite_keys} \cite{\VAR{para.cite_keys|join(', ')}}\BLOCK{endif}
+
+\BLOCK{endfor}
+\BLOCK{if conclusion}
+\section{Conclusion and Future Directions}
+\VAR{conclusion|latex}
+
+\BLOCK{endif}
+\nocite{*}
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

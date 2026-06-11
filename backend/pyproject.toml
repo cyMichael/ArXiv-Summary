@@ -1,0 +1,22 @@
+[project]
+name = "weekly-arxiv-summary"
+version = "0.1.0"
+description = "Web app that fetches arxiv papers by topic + date range, summarizes them via a pluggable LLM backend (Ollama / Hugging Face), and exports LaTeX + PDF."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.34",
+    "httpx>=0.27",
+    "arxiv>=2.1",
+    "jinja2>=3.1",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "python-dotenv>=1.0",
+    "sse-starlette>=2.1",
+]
+
+[project.urls]
+Repository = "https://github.com/cyMichael/ArXiv-Summary"
+
+[tool.uv]
+package = false

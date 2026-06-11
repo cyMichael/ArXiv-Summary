@@ -1,0 +1,9 @@
+.DS_Store
+backend/.venv/
+backend/__pycache__/
+backend/.env
+backend/data/arxiv.db
+backend/data/outputs/
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo

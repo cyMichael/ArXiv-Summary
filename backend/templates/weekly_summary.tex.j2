@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{enumitem}
+\usepackage{parskip}
+
+\title{\VAR{title|latex}}
+\author{Weekly Arxiv Summary}
+\date{\VAR{meta.date_start|latex} \textendash{} \VAR{meta.date_end|latex}}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Topics:} \VAR{meta.topics_str|latex} \\
+\textbf{Papers:} \VAR{papers|length} \quad \textbf{Backend:} \VAR{meta.provider|latex} / \VAR{meta.model|latex}
+
+\section*{Overview}
+\VAR{overview|latex}
+
+\BLOCK{for theme in themes}
+\section*{\VAR{theme.title|latex}}
+\VAR{theme.body|latex}
+\BLOCK{if theme.cite_keys}
+
+\noindent\emph{Related:} \cite{\VAR{theme.cite_keys|join(', ')}}
+\BLOCK{endif}
+
+\BLOCK{endfor}
+\BLOCK{if highlights}
+\section*{Highlights}
+\begin{itemize}[leftmargin=*]
+\BLOCK{for h in highlights}
+  \item \VAR{h|latex}
+\BLOCK{endfor}
+\end{itemize}
+\BLOCK{endif}
+
+\section*{Papers Covered}
+\begin{enumerate}[leftmargin=*]
+\BLOCK{for p in papers}
+  \item \textbf{\VAR{p.title|latex}} \\
+  \textit{\VAR{p.authors|join(', ')|latex}} \\
+  arXiv:\VAR{p.arxiv_id|latex} \quad \url{\VAR{p.abs_url}}
+\BLOCK{if p.per_paper}
+
+  \VAR{p.per_paper.summary|latex}
+\BLOCK{endif}
+
+\BLOCK{endfor}
+\end{enumerate}
+
+\nocite{*}
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}
