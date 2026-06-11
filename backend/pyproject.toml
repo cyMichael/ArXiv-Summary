@@ -2,6 +2,7 @@
 name = "weekly-arxiv-summary"
 version = "0.1.0"
 description = "Web app that fetches arxiv papers by topic + date range, summarizes them via a pluggable LLM backend (Ollama / Hugging Face), and exports LaTeX + PDF."
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115",

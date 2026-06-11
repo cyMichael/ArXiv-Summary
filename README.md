@@ -1,5 +1,7 @@
 # Weekly Arxiv Summary
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Repository:** https://github.com/cyMichael/ArXiv-Summary
 
 A local web app that fetches recent arxiv papers by **topic** and **date range**,
@@ -171,3 +173,7 @@ bibliography even if the model doesn't cite it.
 
 This is a personal tool meant to run on your own machine via the steps above —
 it is not deployed to any server.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
