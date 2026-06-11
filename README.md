@@ -15,6 +15,17 @@ ever leaves your laptop.
 
 ![Weekly Arxiv Summary — web UI](docs/screenshot.png)
 
+## Demo
+
+An interactive **slide deck** (`docs/slides/`) walks through the problem, architecture, animated pipeline, and UI. Built with [Reveal.js](https://revealjs.com/) — press **`→`** to advance, or click **▶** for autoplay.
+
+| | |
+|---|---|
+| **GitHub Pages** | https://cyMichael.github.io/ArXiv-Summary/slides/ |
+| **Local** | `cd docs/slides && python3 -m http.server 8080` → http://localhost:8080 |
+
+> Enable Pages under **Settings → Pages → Build from branch `main` / `/docs`** if the online link is not live yet.
+
 ```
 ┌────────────┐   /api/fetch     ┌──────────────┐   arxiv API
 │  React UI  │ ───────────────► │   FastAPI    │ ───────────► arxiv.org
@@ -158,6 +169,9 @@ backend/
 frontend/
   src/                 App, api, types + components (ControlPanel, PaperList,
                        GenerateProgress, OutputView, SummaryView, ArchiveSidebar)
+docs/
+  screenshot.png       UI screenshot (also used in slides)
+  slides/              Reveal.js demo deck (index.html, pipeline animation)
 dev.sh                 run backend + frontend together
 ```
 

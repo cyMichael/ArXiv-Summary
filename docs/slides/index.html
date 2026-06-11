@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Weekly Arxiv Summary — Local LLM Paper Digest</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" id="theme">
+
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="pipeline.css">
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- 1. TITLE -->
+    <section class="title-slide">
+      <h1><span class="title-c1">Weekly Arxiv Summary</span><br/>a local paper digest with <span class="title-c2">Open-Source LLMs</span> &amp; <span class="title-c3">LaTeX → PDF export</span></h1>
+      <p class="subtitle">2026/6/10</p>
+      <p class="byline">Yi Cui</p>
+      <p class="nav-hint">press <kbd>→</kbd> for next slide</p>
+    </section>
+
+    <!-- 2. THE PROBLEM -->
+    <section>
+      <h2>The problem</h2>
+      <div class="two-col">
+        <div>
+          <h3>What we want</h3>
+          <ul>
+            <li>Keep up with <strong>arxiv</strong> on the topics we care about — <em>every week, automatically</em></li>
+            <li>A readable <strong>Weekly Summary</strong> and a citable <strong>Literature Review</strong>, as proper LaTeX + PDF</li>
+            <li>Run <strong>fully local</strong> — no paper text leaves the laptop, no API bill</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Drawbacks of doing it by hand</h3>
+          <ul>
+            <li>Dozens of new papers per category <em>per day</em> — skimming them all doesn't scale</li>
+            <li>Notes end up scattered — no archive, nothing citable</li>
+            <li class="callout">⇒ hours per week, and we still miss things</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. METHODOLOGY OVERVIEW -->
+    <section>
+      <h2>Fetch → Summarize → Export, on one local stack</h2>
+      <p class="lede">A React + FastAPI web app that turns a <em>topic + date range</em> into a compiled PDF — with the LLM kept on a <strong>structured-JSON leash</strong> the whole way.</p>
+      <div class="three-step">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h4>Fetch</h4>
+          <p>Query the arxiv API by category + submitted-date range; store the run in SQLite</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h4>Summarize</h4>
+          <p>Pluggable LLM backend (Ollama local by default) returns strict JSON per paper, then synthesizes themes</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h4>Export</h4>
+          <p>Python renders JSON into LaTeX templates, Tectonic compiles the PDF, everything is archived</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.5 ⭐ THE PIPELINE — ANIMATED -->
+    <section data-state="pipeline-slide">
+      <h2>The pipeline</h2>
+      <p class="lede subtle">Pick → fetch → summarize → synthesize → render → archive. Click ▶ to step through.</p>
+
+      <div id="pipeline-anim" class="pipeline" data-stage="0">
+
+        <!-- SVG arrows + traveling particle, behind the boxes
+             6-column layout — box centers at viewBox X ≈ 107, 320, 533, 747, 960, 1173 -->
+        <svg class="pipeline-svg" viewBox="0 0 1280 360" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="4" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <path id="path-1-2" class="arrow" d="M 180 180 C 192 180, 208 180, 220 180" />
+          <path id="path-2-3" class="arrow" d="M 400 180 C 412 180, 428 180, 440 180" />
+          <path id="path-3-4" class="arrow" d="M 620 180 C 632 180, 648 180, 660 180" />
+          <path id="path-4-5" class="arrow" d="M 840 180 C 852 180, 868 180, 880 180" />
+          <path id="path-5-6" class="arrow" d="M 1060 180 C 1072 180, 1088 180, 1100 180" />
+
+          <circle class="particle p1" r="9" filter="url(#glow)">
+            <animateMotion begin="indefinite" dur="0.9s" fill="freeze" rotate="auto">
+              <mpath href="#path-1-2"/>
+            </animateMotion>
+          </circle>
+          <circle class="particle p2" r="9" filter="url(#glow)">
+            <animateMotion begin="indefinite" dur="0.9s" fill="freeze" rotate="auto">
+              <mpath href="#path-2-3"/>
+            </animateMotion>
+          </circle>
+          <circle class="particle p3" r="9" filter="url(#glow)">
+            <animateMotion begin="indefinite" dur="0.9s" fill="freeze" rotate="auto">
+              <mpath href="#path-3-4"/>
+            </animateMotion>
+          </circle>
+          <circle class="particle p4" r="9" filter="url(#glow)">
+            <animateMotion begin="indefinite" dur="0.9s" fill="freeze" rotate="auto">
+              <mpath href="#path-4-5"/>
+            </animateMotion>
+          </circle>
+          <circle class="particle p5" r="9" filter="url(#glow)">
+            <animateMotion begin="indefinite" dur="0.9s" fill="freeze" rotate="auto">
+              <mpath href="#path-5-6"/>
+            </animateMotion>
+          </circle>
+        </svg>
+
+        <!-- 6 stage boxes -->
+        <div class="node node-1" data-node="1">
+          <div class="badge"><span>1</span> PICK</div>
+          <div class="node-body">
+            <p class="prompt-text">"cs.LG + cs.CL,<br/>last 7 days.<br/>Weekly Summary<br/>+ Literature Review."</p>
+          </div>
+        </div>
+
+        <div class="node node-2" data-node="2">
+          <div class="badge"><span>2</span> FETCH</div>
+          <div class="node-body">
+            <ul class="kb-checks">
+              <li>Build <strong>category + date</strong> query</li>
+              <li>Hit the <strong>arxiv API</strong> (paged, retried)</li>
+              <li>Store run + papers in <strong>SQLite</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="node node-3" data-node="3">
+          <div class="badge"><span>3</span> SUMMARIZE</div>
+          <div class="node-body ops-body">
+            <div class="ops-formula">
+              <div class="ops-line ops-l1">
+                <span class="math">abstract → strict JSON</span>
+              </div>
+              <div class="ops-line ops-l2">
+                <span class="tag tag-base">per-paper</span>
+                <span class="math">{summary, contribution,</span>
+                <span class="math result">why_it_matters}</span>
+              </div>
+              <div class="ops-line ops-l3">
+                <span class="tag tag-h2">aggregate</span>
+                <span class="math">{overview, <span class="hi-new">themes[]</span>,</span>
+                <span class="math result">highlights[]}</span>
+              </div>
+              <div class="ops-line ops-l4 ops-delta-line">
+                raw LaTeX from LLM: <strong class="ops-delta">0</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="node node-4" data-node="4">
+          <div class="badge"><span>4</span> SYNTHESIZE</div>
+          <div class="node-body">
+            <div class="hypo-card">
+              <div class="hypo-name">weekly + review</div>
+              <div class="hypo-row"><span>Themes</span><strong>4</strong></div>
+              <div class="hypo-row"><span>Highlights</span><strong>3</strong></div>
+              <div class="hypo-row submit"><span>▶ render to LaTeX</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="node node-5" data-node="5">
+          <div class="badge"><span>5</span> RENDER</div>
+          <div class="node-body">
+            <ul class="exec-list">
+              <li data-mark="▸">Jinja → .tex (strict escaper)</li>
+              <li data-mark="▸">refs.bib + \nocite{*}</li>
+              <li data-mark="✓">tectonic → PDF</li>
+            </ul>
+            <div class="exec-result">
+              <strong>2 PDFs</strong> + .tex<br/>
+              SSE progress live
+            </div>
+          </div>
+        </div>
+
+        <div class="node node-6" data-node="6">
+          <div class="badge"><span>6</span> ARCHIVE</div>
+          <div class="node-body">
+            <div class="insights-card">
+              <div class="insights-pr">run + outputs → SQLite</div>
+              <ul class="insights-list">
+                <li><strong>papers</strong> + summaries saved</li>
+                <li><strong>outputs</strong> re-loadable</li>
+                <li><strong>one click</strong> in the UI</li>
+              </ul>
+              <div class="insights-loop">↺ next week, same click</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipeline-controls">
+        <button id="pipeline-prev" type="button">◀ back</button>
+        <span id="pipeline-stage-label">stage 0 / 6</span>
+        <button id="pipeline-next" type="button">step ▶</button>
+      </div>
+    </section>
+
+    <!-- 3.7 ⭐ THE REAL PROMPT — in a fake terminal -->
+    <section data-state="prompt-slide">
+      <h2>The prompt</h2>
+      <p class="lede subtle">The actual per-paper prompt (<code>summarize.py</code>) — the model is never asked for LaTeX, only a fixed JSON shape.</p>
+
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="terminal-dot dot-r"></span>
+          <span class="terminal-dot dot-y"></span>
+          <span class="terminal-dot dot-g"></span>
+          <span class="terminal-title">summarize.py · per-paper prompt (json_mode=true, temp 0.2)</span>
+        </div>
+        <div class="terminal-body">
+          <span class="terminal-text">system: You are a meticulous research assistant. You read arxiv abstracts and
+        produce concise, technically accurate summaries. Always respond with a
+        single JSON object.
+
+&gt; Summarize the following arxiv paper from its abstract.
+
+Title: {paper.title}
+Authors: {paper.authors}
+Categories: {paper.categories}
+Abstract: {paper.abstract}
+
+Return JSON with exactly these keys:
+{"summary": "2-3 sentence plain-English summary",
+ "contribution": "the key technical contribution in one sentence",
+ "why_it_matters": "why this is interesting or useful in one sentence"}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. STEP 1: FETCH -->
+    <section>
+      <h2>Step 1 · Fetch papers</h2>
+      <div class="two-col">
+        <div>
+          <h4>What the user picks</h4>
+          <ul>
+            <li><strong>Topics = the arxiv taxonomy</strong> — grouped, searchable multi-select (cs.*, stat.*, eess.*, math, physics, q-bio, q-fin, econ)</li>
+            <li><strong>Date range</strong> with quick presets — last 7 / 14 / 30 days</li>
+            <li><strong>Max results</strong> cap per run</li>
+          </ul>
+          <h4 style="margin-top: 1em;">How it stays polite</h4>
+          <ul>
+            <li>Paged client: 100 results/page, 3s delay, 3 retries</li>
+            <li>Runs in a threadpool so the API stays responsive</li>
+          </ul>
+        </div>
+        <div>
+          <h4>The query we build <span class="src-link">from <code>arxiv_client.py</code></span></h4>
+          <div class="formula-block">
+            <div class="formula-title">Category + submitted-date query</div>
+<pre><code>cat_clause = " OR ".join(f"cat:{c}" for c in categories)
+query = f"({cat_clause}) AND submittedDate:[{start} TO {end}]"</code></pre>
+            <div class="formula-note">e.g. <code>(cat:cs.LG OR cat:cs.CL) AND submittedDate:[202606030000 TO 202606102359]</code></div>
+          </div>
+          <div class="formula-block">
+            <div class="formula-title">Normalized into a Paper record</div>
+<pre><code>Paper(arxiv_id="2606.11190",  # version stripped
+      title=..., authors=[...], abstract=...,
+      categories=[...], pdf_url=..., abs_url=...)</code></pre>
+            <div class="formula-note">Sorted newest-first; every fetch is a <code>run</code> row in SQLite</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. STEP 2: SUMMARIZE (SSE stream as terminal output) -->
+    <section>
+      <h2>Step 2 · Summarize with live progress</h2>
+      <p class="lede subtle">One <code>POST /api/generate</code> streams the whole run over Server-Sent Events — shown here as the actual event stream.</p>
+
+      <div class="terminal terminal-output terminal-wide">
+        <div class="terminal-bar">
+          <span class="terminal-dot dot-r"></span>
+          <span class="terminal-dot dot-y"></span>
+          <span class="terminal-dot dot-g"></span>
+          <span class="terminal-title">POST /api/generate · SSE stream</span>
+        </div>
+        <div class="terminal-body"><pre class="t-out"><code><span class="t-prompt">$</span> <span class="t-cmd">curl -N localhost:8000/api/generate  -d '{"run_id":42,"provider":"ollama","model":"qwen2.5:7b","modes":["summary","review"]}'</span>
+
+<span class="t-comment"># 1) per-paper summaries — each feeds the aggregate prompts</span>
+event: <span class="t-hdr">progress</span>  {"stage":"<span class="t-form">summarizing</span>","current":0,"total":24,"message":"Summarizing 24 papers with ollama/qwen2.5:7b..."}
+event: <span class="t-hdr">progress</span>  {"stage":"<span class="t-form">summarizing</span>","current":1,"total":24,"message":"[<span class="t-num">1/24</span>] Scaling Laws for Sparse Mixture-of-Experts ..."}
+event: <span class="t-hdr">progress</span>  {"stage":"<span class="t-form">summarizing</span>","current":2,"total":24,"message":"[<span class="t-num">2/24</span>] Retrieval-Augmented Reasoning over Long Cont..."}
+  ⋮
+event: <span class="t-hdr">progress</span>  {"stage":"<span class="t-form">summarizing</span>","current":24,"total":24,"message":"[<span class="t-num">24/24</span>] Distillation-Aware Quantization for Edge LL..."}
+
+<span class="t-comment"># 2) aggregate outputs — weekly summary, then literature review</span>
+event: <span class="t-hdr">progress</span>  {"stage":"<span class="t-form">writing</span>","message":"Writing Weekly Summary..."}
+event: <span class="t-hdr">progress</span>  {"stage":"<span class="t-form">compiling</span>","message":"Compiling Weekly Summary PDF..."}
+event: <span class="t-hdr">output</span>    {"status":"<span class="t-ok">done</span>","pdf_path":"data/outputs/42/1/weekly_summary.pdf"}  <span class="t-ok">✅</span>
+event: <span class="t-hdr">progress</span>  {"stage":"<span class="t-form">writing</span>","message":"Writing Literature Review..."}
+event: <span class="t-hdr">progress</span>  {"stage":"<span class="t-form">compiling</span>","message":"Compiling Literature Review PDF..."}
+event: <span class="t-hdr">output</span>    {"status":"<span class="t-ok">done</span>","pdf_path":"data/outputs/42/2/literature_review.pdf"}  <span class="t-ok">✅</span>
+event: <span class="t-win">done</span>      {"run_id":42}
+
+<span class="t-comment"># if tectonic fails → status "tex_only": the .tex is still saved, never lost</span></code></pre></div>
+      </div>
+    </section>
+
+    <!-- 6. STEP 3: ROBUST LATEX -->
+    <section>
+      <h2>Step 3 · Export LaTeX that can't break</h2>
+      <div class="two-col">
+        <div>
+          <h4>Why structured JSON, not LaTeX</h4>
+          <ul>
+            <li>The LLM returns <strong>JSON only</strong>; Python renders it into Jinja LaTeX templates</li>
+            <li>Strict escaper for <code>&amp; % $ # _ { } ~ ^ \</code> — stray characters in titles/abstracts can't break compilation or inject control sequences</li>
+            <li><code>\nocite{*}</code> ensures <strong>every fetched paper</strong> lands in the bibliography, even if the model forgets to cite it</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Safety nets for sloppy models <span class="src-link">from <code>summarize.py</code></span></h4>
+          <div class="formula-block">
+            <div class="formula-title">JSON extraction, three fallbacks deep</div>
+<pre><code>json.loads(text)            # 1. raw object
+_FENCE_RE.search(text)      # 2. ```json fenced```
+text[find("{") : rfind("}")]  # 3. first balanced {...}</code></pre>
+            <div class="formula-note">Key normalizers accept <code>theme/title</code>, <code>body/text/summary</code> drift</div>
+          </div>
+          <div class="formula-block">
+            <div class="formula-title">Identifier scrubbing in review prose</div>
+<pre><code>_ARXIV_ID_RE = r"(arxiv:)?\d{4}.\d{4,5}(v\d+)?"
+strip_identifiers(body)   # citations come from paper_ids only</code></pre>
+            <div class="formula-note">Models love leaking <code>2606.11190</code> into prose — this keeps the review formal</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. THE UI -->
+    <section>
+      <h2>The web UI</h2>
+      <p class="lede subtle">Fetch on the left, papers in the middle, archive of past runs on the right — PDFs preview inline.</p>
+      <div class="shot-frame">
+        <img src="../screenshot.png" alt="Weekly Arxiv Summary — web UI">
+      </div>
+    </section>
+
+    <!-- 8. BACKENDS -->
+    <section>
+      <h2>Pluggable LLM backends</h2>
+      <p class="lede">Backend is chosen <strong>at runtime</strong> from a dropdown populated by <code>GET /api/providers</code> — all serve open-source models, all free. Cloud rows stay disabled until their key appears in <code>.env</code>.</p>
+      <table class="result-table compact">
+        <thead><tr><th>Backend</th><th>Type</th><th>Models from</th><th>Key needed</th><th>Privacy</th></tr></thead>
+        <tbody>
+          <tr class="winner"><td><strong>Ollama</strong> (default)</td><td>local</td><td>ollama list (live)</td><td>none</td><td><strong>Nothing leaves the laptop ✅</strong></td></tr>
+          <tr><td>Hugging Face</td><td>cloud</td><td>catalog</td><td>HF_TOKEN</td><td>public abstracts only, opt-in</td></tr>
+          <tr><td>OpenRouter</td><td>cloud</td><td>catalog (:free)</td><td>OPENROUTER_API_KEY</td><td>public abstracts only, opt-in</td></tr>
+          <tr><td>Groq</td><td>cloud</td><td>catalog</td><td>GROQ_API_KEY</td><td>public abstracts only, opt-in</td></tr>
+          <tr><td>Cerebras</td><td>cloud</td><td>catalog</td><td>CEREBRAS_API_KEY</td><td>public abstracts only, opt-in</td></tr>
+          <tr><td>Together AI</td><td>cloud</td><td>catalog</td><td>TOGETHER_API_KEY</td><td>public abstracts only, opt-in</td></tr>
+        </tbody>
+      </table>
+      <p class="lede subtle" style="margin-top: 0.8em;">All five cloud backends share one <code>OpenAICompatProvider</code> base class — adding a new provider is a few lines in <code>cloud.py</code>.</p>
+    </section>
+
+    <!-- 9. WHAT WORKED / DIDN'T -->
+    <section>
+      <h2>What worked · what didn't</h2>
+      <div class="two-col">
+        <div class="good">
+          <h4>✅ What worked / learnings</h4>
+          <ul>
+            <li><strong>JSON-not-LaTeX</strong> + strict escaper — PDF compilation has been effectively unbreakable</li>
+            <li>One <strong>OpenAI-compat base class</strong> made five cloud backends nearly free to add</li>
+            <li><strong>SSE progress</strong> makes long runs feel alive instead of hung</li>
+            <li>SQLite archive — every run is <strong>reproducible and reloadable</strong></li>
+          </ul>
+        </div>
+        <div class="bad">
+          <h4>❌ What didn't / learnings</h4>
+          <ul>
+            <li>Small local models (1.5b) <strong>drift on JSON keys</strong> for long reviews — needed normalizers that accept <code>theme/title</code>, <code>body/text</code> variants</li>
+            <li>Models <strong>leak arxiv IDs into prose</strong> despite instructions — fixed with a regex scrub, not better prompting</li>
+            <li>Homebrew's <code>ollama</code> formula ships without its runner (500s on inference) — the <strong>cask</strong> works; cost a debugging afternoon</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. THE WIN -->
+    <section>
+      <h2>The win</h2>
+      <div class="comparison">
+        <div class="left">
+          <h4>Reading arxiv by hand</h4>
+          <p class="big-stat">~24 papers × 12 min<br/>= <strong>~5 h/week</strong></p>
+          <p class="big-stat">scattered notes<br/><strong>nothing citable</strong></p>
+          <p class="tagline subtle">…and the backlog still grows</p>
+        </div>
+        <div class="arrow-big">→</div>
+        <div class="right">
+          <h4>Weekly Arxiv Summary</h4>
+          <p class="big-stat">one click<br/>+ <strong>~10 min</strong> hands-off</p>
+          <p class="big-stat">summary + review<br/><strong>PDF, archived</strong></p>
+          <p class="big-stat win"><strong>$0 · fully local</strong></p>
+          <p class="tagline">+ a browsable archive that compounds week over week</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. THANKS + Q&A -->
+    <section class="title-slide">
+      <h1>Thanks · Q&amp;A</h1>
+      <p class="subtitle">Yi Cui</p>
+      <p class="byline">repo: <code>weekly-arxiv-summary</code> · run it: <code>./dev.sh</code> → http://localhost:5173</p>
+    </section>
+
+  </div>
+</div>
+
+<button id="autoplay-btn" class="autoplay-btn" type="button" aria-label="Start autoplay">▶</button>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'slide',
+    width: 1280,
+    height: 720,
+    margin: 0.06,
+    controls: true,
+    progress: true,
+  });
+</script>
+<script src="pipeline.js"></script>
+<script src="autoplay.js"></script>
+</body>
+</html>
