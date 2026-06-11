@@ -174,6 +174,19 @@ bibliography even if the model doesn't cite it.
 This is a personal tool meant to run on your own machine via the steps above —
 it is not deployed to any server.
 
+## Citation
+
+If you use this project in your research, please cite:
+
+```bibtex
+@misc{cui2026weeklyarxivsummary,
+  author       = {Yi Cui},
+  title        = {Weekly Arxiv Summary},
+  year         = {2026},
+  howpublished = {\url{https://github.com/cyMichael/ArXiv-Summary}},
+}
+```
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
