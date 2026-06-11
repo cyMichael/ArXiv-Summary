@@ -3,6 +3,15 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Repository:** https://github.com/cyMichael/ArXiv-Summary
+## Demo
+
+An interactive **slide deck** (`docs/slides/`) walks through the problem, architecture, animated pipeline, and UI. Built with [Reveal.js](https://revealjs.com/) — press **`→`** to advance, or click **▶** for autoplay.
+
+| | |
+|---|---|
+| **GitHub Pages** | https://cyMichael.github.io/ArXiv-Summary/slides/ |
+| **Local** | `cd docs/slides && python3 -m http.server 8080` → http://localhost:8080 |
+
 
 A local web app that fetches recent arxiv papers by **topic** and **date range**,
 summarizes them with a **pluggable open-source LLM backend** (Ollama by default,
@@ -14,15 +23,6 @@ Everything runs on your machine. With the default Ollama backend, no paper text
 ever leaves your laptop.
 
 ![Weekly Arxiv Summary — web UI](docs/screenshot.png)
-
-## Demo
-
-An interactive **slide deck** (`docs/slides/`) walks through the problem, architecture, animated pipeline, and UI. Built with [Reveal.js](https://revealjs.com/) — press **`→`** to advance, or click **▶** for autoplay.
-
-| | |
-|---|---|
-| **GitHub Pages** | https://cyMichael.github.io/ArXiv-Summary/slides/ |
-| **Local** | `cd docs/slides && python3 -m http.server 8080` → http://localhost:8080 |
 
 > Enable Pages under **Settings → Pages → Build from branch `main` / `/docs`** if the online link is not live yet.
 
