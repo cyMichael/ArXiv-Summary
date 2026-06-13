@@ -1,6 +1,9 @@
 # Weekly Arxiv Summary
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/cyMichael/ArXiv-Summary?style=social)](https://github.com/cyMichael/ArXiv-Summary/stargazers)
+[![Forks](https://img.shields.io/github/forks/cyMichael/ArXiv-Summary?style=social)](https://github.com/cyMichael/ArXiv-Summary/network/members)
+[![Watchers](https://img.shields.io/github/watchers/cyMichael/ArXiv-Summary?style=social)](https://github.com/cyMichael/ArXiv-Summary/watchers)
 
 **Repository:** https://github.com/cyMichael/ArXiv-Summary
 ## Demo
@@ -187,6 +190,10 @@ bibliography even if the model doesn't cite it.
 
 This is a personal tool meant to run on your own machine via the steps above —
 it is not deployed to any server.
+
+## Trend
+
+[![Star History Chart](https://api.star-history.com/svg?repos=cyMichael/ArXiv-Summary&type=Date)](https://star-history.com/#cyMichael/ArXiv-Summary&Date)
 
 ## Citation
 
